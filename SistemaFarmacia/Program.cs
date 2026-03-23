@@ -16,7 +16,7 @@ namespace SistemaFarmacia
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new CapaPresentacion.FmrListadoCategoria());
+            Application.Run(new CapaPresentacion.FrmRegistrarProducto());
         }
     }
 }

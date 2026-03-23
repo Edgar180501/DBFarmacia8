@@ -42,7 +42,7 @@ namespace CapaPresentacion
 
             try
             {
-                if (string.IsNullOrWhiteSpace(this.txtcodigo.Text) || string.IsNullOrWhiteSpace(this.txtnombre.Text))
+                if (string.IsNullOrWhiteSpace(this.txtlote.Text) || string.IsNullOrWhiteSpace(this.txtnombre.Text))
                 {
                     MessageBox.Show("Debe completar los campos obligatorios", "Sistema", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return; // Detiene la ejecución para que no se cierre el form
@@ -59,33 +59,39 @@ namespace CapaPresentacion
                 if (this.Insert)
                 {
                     rpta = CNProducto.Guardar(
-                        this.txtcodigo.Text,
-                        this.txtnombre.Text,
-                        this.txtdescripcion.Text,
-                        this.dtpfingreso.Value,
-                        this.dtpfvencimiento.Value,
-                        Convert.ToDouble(this.txtpcompra.Text),
-                        Convert.ToDouble(this.txtpventa.Text),
-                        Convert.ToInt32(this.txtstock.Text),
-                        estado,
-                        Convert.ToInt32(this.txtidcategoria.Text)
-                    );
+                    this.txtlote.Text,
+                    this.txtnombre.Text,
+                    this.txtprincipio.Text,
+                    this.txtPresentacion.Text,
+                    Convert.ToInt32(this.txtid_proveedor.Text), // ✅ correcto
+                    this.txtdescripcion.Text,
+                    this.dtpfingreso.Value,
+                    this.dtpfvencimiento.Value,
+                    Convert.ToDouble(this.txtpcompra.Text),
+                    Convert.ToDouble(this.txtpventa.Text),
+                    Convert.ToInt32(this.txtstock.Text),
+                    estado,
+                    Convert.ToInt32(this.cboidcategoria.SelectedValue)
+);
                 }
                 else if (this.Edit)
                 {
                     rpta = CNProducto.Editar(
-                        Convert.ToInt32(this.txtidproducto.Text),
-                        this.txtcodigo.Text,
-                        this.txtnombre.Text,
-                        this.txtdescripcion.Text,
-                        this.dtpfingreso.Value,
-                        this.dtpfvencimiento.Value,
-                        Convert.ToDouble(this.txtpcompra.Text),
-                        Convert.ToDouble(this.txtpventa.Text),
-                        Convert.ToInt32(this.txtstock.Text),
-                        estado,
-                        Convert.ToInt32(this.txtidcategoria.Text)
-                    );
+                    Convert.ToInt32(this.txtidproducto.Text),
+                    this.txtlote.Text,
+                    this.txtnombre.Text,
+                    this.txtprincipio.Text,
+                    this.txtPresentacion.Text,
+                    Convert.ToInt32(this.txtid_proveedor.Text), // ✅ solo una vez
+                    this.txtdescripcion.Text,
+                    this.dtpfingreso.Value,
+                    this.dtpfvencimiento.Value,
+                    Convert.ToDouble(this.txtpcompra.Text),
+                    Convert.ToDouble(this.txtpventa.Text),
+                    Convert.ToInt32(this.txtstock.Text),
+                    estado,
+                    Convert.ToInt32(this.cboidcategoria.SelectedValue)
+);
                 }
 
                 // VERIFICAMOS LA RESPUESTA DE LA BASE DE DATOS
@@ -119,6 +125,21 @@ namespace CapaPresentacion
         }
 
         private void txtcodigo_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btncancelar_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label13_Click(object sender, EventArgs e)
         {
 
         }

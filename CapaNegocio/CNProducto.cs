@@ -18,13 +18,16 @@ namespace CapaNegocio
         }
 
         //Método Guardar que llama al método Guardar de la clase CDProducto de la CapaDatos
-        public static string Guardar(string codigo, string nombre, string descripcion,
+        public static string Guardar(string lote, string nombre, string principio, string presentacion,int id_proveedor, string descripcion,
             DateTime fingreso, DateTime fvencimiento, double pcompra,
             double pventa, int stock, string estado, int idcategoria)
         {
             CDProducto Datos = new CDProducto();
-            Datos.Codigo = codigo;
+            Datos.Lote = lote;
             Datos.Nombre = nombre;
+            Datos.Principio = principio;
+            Datos.Presentacion = presentacion;
+            Datos.Id_proveedor = id_proveedor;
             Datos.Descripcion = descripcion;
             Datos.Fingreso = fingreso;
             Datos.Fvencimiento = fvencimiento;
@@ -39,14 +42,17 @@ namespace CapaNegocio
 
         //Método Editar que llama al método Editar de la clase CDProducto de la CapaDatos
         public static string Editar(int idproducto,
-            string codigo, string nombre, string descripcion,
+            string lote, string nombre, string principio, string presentacion, int id_proveedor, string descripcion,
             DateTime fingreso, DateTime fvencimiento, double pcompra,
             double pventa, int stock, string estado, int idcategoria)
         {
             CDProducto Datos = new CDProducto();
             Datos.Idproducto = idproducto;
-            Datos.Codigo = codigo;
+            Datos.Lote = lote;
             Datos.Nombre = nombre;
+            Datos.Principio = principio;
+            Datos.Presentacion = presentacion;
+            Datos.Id_proveedor = id_proveedor;
             Datos.Descripcion = descripcion;
             Datos.Fingreso = fingreso;
             Datos.Fvencimiento = fvencimiento;

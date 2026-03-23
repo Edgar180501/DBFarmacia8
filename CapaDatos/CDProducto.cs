@@ -12,8 +12,11 @@ namespace CapaDatos
     public class CDProducto
     {
         public int Idproducto { get; set; }
-        public string Codigo { get; set; }
+        public string Lote { get; set; }
         public string Nombre { get; set; }
+        public string Principio { get; set; }
+        public string Presentacion { get; set; }
+        public int Id_proveedor { get; set; }
         public string Descripcion { get; set; }
         public DateTime Fingreso { get; set; }
         public DateTime Fvencimiento { get; set; }
@@ -66,8 +69,11 @@ namespace CapaDatos
                 Cmd.CommandType = CommandType.StoredProcedure;
 
                 Cmd.Parameters.AddWithValue("@idproducto", SqlDbType.Int).Direction = ParameterDirection.Output;
-                Cmd.Parameters.AddWithValue("@codigo", prod.Codigo);
+                Cmd.Parameters.AddWithValue("@lote", prod.Lote);
                 Cmd.Parameters.AddWithValue("@nombre", prod.Nombre);
+                Cmd.Parameters.AddWithValue("@principio_activo", prod.Principio);
+                Cmd.Parameters.AddWithValue("@presentacion", prod.Presentacion);
+                Cmd.Parameters.AddWithValue("@id_proveedor", prod.Id_proveedor);
                 Cmd.Parameters.AddWithValue("@descripcion", prod.Descripcion);
                 Cmd.Parameters.AddWithValue("@f_ingreso", prod.Fingreso);
                 Cmd.Parameters.AddWithValue("@f_vencimiento", prod.Fvencimiento);
@@ -75,7 +81,7 @@ namespace CapaDatos
                 Cmd.Parameters.AddWithValue("@precio_venta", prod.Pventa);
                 Cmd.Parameters.AddWithValue("@stock", prod.Stock);
                 Cmd.Parameters.AddWithValue("@estado", prod.Estado);
-                Cmd.Parameters.AddWithValue("@id_categoria", prod.Idcategoria);
+                Cmd.Parameters.AddWithValue("@idcategoria", prod.Idcategoria);
 
                 resul = Cmd.ExecuteNonQuery() == 1 ? "OK" : "No se pudo insertar el registro";
             }
@@ -105,8 +111,11 @@ namespace CapaDatos
                 Cmd.CommandType = CommandType.StoredProcedure;
 
                 Cmd.Parameters.AddWithValue("@idproducto", prod.Idproducto);
-                Cmd.Parameters.AddWithValue("@codigo", prod.Codigo);
+                Cmd.Parameters.AddWithValue("@lote", prod.Lote);
                 Cmd.Parameters.AddWithValue("@nombre", prod.Nombre);
+                Cmd.Parameters.AddWithValue("@principio_activo", prod.Principio);
+                Cmd.Parameters.AddWithValue("@presentacion", prod.Presentacion);
+                Cmd.Parameters.AddWithValue("@id_proveedor", prod.Id_proveedor);
                 Cmd.Parameters.AddWithValue("@descripcion", prod.Descripcion);
                 Cmd.Parameters.AddWithValue("@f_ingreso", prod.Fingreso);
                 Cmd.Parameters.AddWithValue("@f_vencimiento", prod.Fvencimiento);
@@ -114,7 +123,7 @@ namespace CapaDatos
                 Cmd.Parameters.AddWithValue("@precio_venta", prod.Pventa);
                 Cmd.Parameters.AddWithValue("@stock", prod.Stock);
                 Cmd.Parameters.AddWithValue("@estado", prod.Estado);
-                Cmd.Parameters.AddWithValue("@id_categoria", prod.Idcategoria);
+                Cmd.Parameters.AddWithValue("@idcategoria", prod.Idcategoria);
 
                 resul = Cmd.ExecuteNonQuery() == 1 ? "OK" : "No se pudo actualizar el registro";
             }
